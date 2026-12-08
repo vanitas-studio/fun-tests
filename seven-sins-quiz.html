@@ -79,8 +79,24 @@
       <div class="emoji-big">😈</div>
       <h1>你是哪种原罪？</h1>
       <p class="desc">傲慢、嫉妒、暴怒、懒惰、贪婪、暴食、色欲——<br>每个人心里都住着一种。<br>14 道小题，凭直觉选，看看你的原罪是哪款。</p>
+      <p class="desc" style="margin-top:12px"><span style="background:linear-gradient(90deg,#c2183f,#e8873a);border-radius:999px;padding:4px 16px;font-weight:700;color:#fff">单次测试 ¥4.9</span></p>
       <button class="start-btn" id="startBtn">开始测试</button>
       <p class="desc" style="margin-top:14px;font-size:13px;opacity:.75">纯属娱乐，测完别打我 ♥</p>
+    </div>
+
+    <div class="screen" id="payScreen">
+      <div class="emoji-big">💰</div>
+      <h1 style="font-size:24px">支付后开始测试</h1>
+      <p class="desc">单次测试 <b style="color:#ffd76e">¥4.9</b>，每测一次需支付一次哦。<br>点下方按钮跳转面包多完成支付，<br>支付页会显示<b style="color:#ffd76e">解锁口令</b>，回来输入口令即可开始。</p>
+      <a class="start-btn" id="payLinkBtn" href="https://mbd.pub/o/bread/YZaXk5dwbQ==" target="_blank" style="text-decoration:none;text-align:center">去支付 ¥4.9</a>
+      <div style="margin-top:24px;border-top:1px dashed rgba(255,255,255,.3);padding-top:18px">
+        <p class="desc" style="font-size:13.5px;margin-bottom:10px">已支付？输入解锁口令：</p>
+        <input id="codeInput" type="text" placeholder="输入口令" autocomplete="off"
+          style="width:70%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-size:16px;text-align:center;font-family:inherit;outline:none">
+        <p id="codeErr" style="display:none;color:#ff9db0;font-size:13px;margin-top:8px">口令不对，检查一下面包多支付页显示的口令</p>
+        <button class="start-btn" id="unlockBtn" style="margin-top:14px">验证口令，开始测试</button>
+      </div>
+      <p class="desc" style="margin-top:12px;font-size:13px"><a href="#" id="payBack" style="color:#e8b7c6">返回</a></p>
     </div>
 
     <div class="screen" id="quizScreen">
@@ -232,8 +248,22 @@ function showResult() {
   burstFx();
 }
 function start() { cur = 0; resetTally(); show('quizScreen'); renderQ(); }
-$('startBtn').onclick = start;
-$('againBtn').onclick = start;
+const UNLOCK_CODE = 'SIN39';
+$('startBtn').onclick = () => {
+  if (sessionStorage.getItem('ss_unlocked') === '1') start(); else show('payScreen');
+};
+$('unlockBtn').onclick = () => {
+  const v = $('codeInput').value.trim().toUpperCase();
+  if (v === UNLOCK_CODE) {
+    sessionStorage.setItem('ss_unlocked', '1');
+    $('codeErr').style.display = 'none';
+    start();
+  } else {
+    $('codeErr').style.display = 'block';
+  }
+};
+$('payBack').onclick = e => { e.preventDefault(); show('startScreen'); };
+$('againBtn').onclick = () => { sessionStorage.removeItem('ss_unlocked'); $('codeInput').value = ''; show('payScreen'); };
 </script>
 </body>
 </html>
