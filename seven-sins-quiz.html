@@ -82,6 +82,18 @@
       <p class="desc" style="margin-top:12px"><span style="background:linear-gradient(90deg,#c2183f,#e8873a);border-radius:999px;padding:4px 16px;font-weight:700;color:#fff">单次测试 ¥4.9</span></p>
       <button class="start-btn" id="startBtn">开始测试</button>
       <p class="desc" style="margin-top:14px;font-size:13px;opacity:.75">纯属娱乐，测完别打我 ♥</p>
+      <p class="desc" style="margin-top:10px;font-size:13.5px"><a href="#" id="sampleToggle" style="color:#ffd76e">先看看样例结果长啥样 ▾</a></p>
+      <div id="sampleBox" style="display:none;text-align:left;margin-top:6px">
+        <p style="text-align:center;font-size:12.5px;color:#e8b7c6;letter-spacing:2px">— 样 例 结 果 —</p>
+        <div style="text-align:center;font-size:44px;margin-top:8px">👑</div>
+        <p style="text-align:center;font-size:13px;color:#e8b7c6;letter-spacing:4px;margin-top:4px">原 罪 · 傲 慢</p>
+        <h1 style="font-size:26px;text-align:center;margin-top:2px">傲慢本慢</h1>
+        <p class="result-tag">不是我看不起你，我只是眼里没别人</p>
+        <p class="result-body">你自带王冠出场：能力在线、自信拉满，天生觉得自己就该站在 C 位。被夸会飘，被质疑必须当场证明回去。你的傲慢不是装出来的，是真觉得自己行——而且大多数时候，你确实行。</p>
+        <div class="result-block"><b>发作日常：</b>输什么不能输气势，道歉是不可能先道歉的，合影必须站中间。</div>
+        <div class="result-block"><b>治愈处方：</b>偶尔低头不是认输，是脖子也需要休息。</div>
+        <p class="desc" style="text-align:center;margin-top:14px;font-size:13px">7 种原罪各有专属解读，你的会是哪种？</p>
+      </div>
     </div>
 
     <div class="screen" id="payScreen">
@@ -249,6 +261,13 @@ function showResult() {
 }
 function start() { cur = 0; resetTally(); show('quizScreen'); renderQ(); }
 const UNLOCK_CODE = 'SIN39';
+$('sampleToggle').onclick = (e) => {
+  e.preventDefault();
+  const box = $('sampleBox');
+  const open = box.style.display !== 'none';
+  box.style.display = open ? 'none' : 'block';
+  $('sampleToggle').textContent = open ? '先看看样例结果长啥样 ▾' : '收起样例 ▴';
+};
 $('startBtn').onclick = () => {
   if (sessionStorage.getItem('ss_unlocked') === '1') start(); else show('payScreen');
 };
